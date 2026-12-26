@@ -11,6 +11,23 @@
 
   let etapa = ETAPAS[1];
   let plazo = 48;
+  let cestos = etapa.def;
+
+  /* `cestos` es el dato exacto; el deslizador solo lo acompaña y estira su rango si hace falta */
+  function moverDeslizador() {
+    const r = $("cestos");
+    r.min = cestos < etapa.min ? 0 : etapa.min;
+    r.max = Math.max(etapa.max, cestos);
+    r.value = cestos;
+  }
+
+  /* Entero escrito a mano ("12.000" son doce mil). null mientras no sea una cantidad válida */
+  function leerCestos() {
+    const t = $("cestos-num").value;
+    if (!/^(\d+|\d{1,3}\.\d{3})$/.test(t)) return null;
+    const v = Number(t.replace(".", ""));
+    return v >= 1 ? Math.min(DATOS.viviendas, v) : null;
+  }
 
   /* Entradas numéricas: valor inicial desde model.js */
   const iniciales = {
@@ -33,8 +50,9 @@
 
   function elegirEtapa(e) {
     etapa = e;
-    const r = $("cestos");
-    r.min = e.min; r.max = e.max; r.value = e.def;
+    cestos = e.def;
+    moverDeslizador();
+    $("cestos-num").value = cestos;
     let texto;
     if (e.id === "piloto") {
       texto = "Validación de 500 a 1.000 cestos en cuencas de peligrosidad muy alta.";
@@ -43,7 +61,7 @@
     } else {
       const obras = OBRAS.filter(o => o[2] === e.id).map(o => o[1]);
       texto = (obras.length ? `Obras prioritarias de la zona: ${obras.join(", ")}. ` : "La zona no tiene obras entre las 10 prioritarias. ") +
-        `Cestos preliminares: reparto de ${num(SUPUESTOS.baseSector)} en proporción a la inversión en obras.`;
+        `El valor precargado (${num(e.def)} cestos) es solo una referencia preliminar, proporcional a los USD de obra del Plan Hídrico 2040 (reparto de ${num(SUPUESTOS.baseSector)} cestos). Podés reemplazarlo libremente con el dato del censo de frentes sin cesto apto.`;
     }
     $("detalle-etapa").textContent = texto;
   }
@@ -79,12 +97,27 @@
   /* Editar un valor del escenario lo convierte en personalizado */
   ["kgdia", "uso", "arrastre"].forEach(id =>
     $(id).addEventListener("input", () => marcar($("escenarios"), null)));
-  ["cestos", "costo", "ut", "tc", "privado", "mora", "recmora", "kgdia", "uso", "arrastre"].forEach(id =>
+  ["costo", "ut", "tc", "privado", "mora", "recmora", "kgdia", "uso", "arrastre"].forEach(id =>
     $(id).addEventListener("input", pintar));
+
+  $("cestos").addEventListener("input", () => {
+    cestos = Math.max(1, Number($("cestos").value));
+    $("cestos-num").value = cestos;
+    pintar();
+  });
+  $("cestos-num").addEventListener("input", () => {
+    const v = leerCestos();
+    if (v === null) return;
+    cestos = v;
+    moverDeslizador();
+    pintar();
+  });
+  /* Al salir del campo, muestra la cantidad que se está calculando */
+  $("cestos-num").addEventListener("change", () => { $("cestos-num").value = cestos; });
 
   function pintar() {
     const p = {
-      cestos: Number($("cestos").value), plazo,
+      cestos, plazo,
       costoUnitario: leer("costo", 0), ut: leer("ut", 1), tipoCambio: leer("tc", 1),
       pctPrivado: leer("privado", 0, 100), pctMorosidad: leer("mora", 0, 100),
       pctRecuperoMora: leer("recmora", 0, 100),
