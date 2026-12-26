@@ -69,6 +69,8 @@ code { font-size: .82rem; color: var(--suave); }
 .checklist li::before { position: absolute; left: 0; font-weight: 700; }
 .checklist .ok::before { content: "✓"; color: var(--ok); }
 .checklist .pend::before { content: "!"; color: var(--pend); left: 4px; }
+.pasos { margin: 0; padding-left: 1.2rem; }
+.pasos li { margin-bottom: 6px; }
 .articulos li { margin-bottom: 6px; }
 .boton { display: inline-block; background: var(--acento); color: var(--sobre-acento); padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
 .alerta { color: var(--pend); }

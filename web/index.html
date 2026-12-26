@@ -25,6 +25,15 @@
 <main>
 <noscript><p class="nota alerta">Este simulador necesita JavaScript.</p></noscript>
 
+<section class="tarjeta" aria-labelledby="pasos-titulo">
+  <h2 id="pasos-titulo">Cómo funciona en 3 pasos</h2>
+  <ol class="pasos">
+    <li><b>El problema está en la bocacalle.</b> La basura suelta tapa rejas y bocas de tormenta, y el agua queda en la calle.</li>
+    <li><b>30 días para resolverlo.</b> Si tu frente ya tiene un cesto en altura apto, no tenés que hacer nada. Si no, instalás uno o pedís el municipal en cuotas; vencido el plazo, lo coloca el municipio. Sin personal nuevo.</li>
+    <li><b>Cobro a la vista.</b> Un renglón separado por Unidad Urbana junto a la TGI: nunca mezclado en la alícuota general ni con riesgo de corte de luz.</li>
+  </ol>
+</section>
+
 <!-- ===================== VISTA SIMPLE ===================== -->
 <section id="vista-simple" role="tabpanel" aria-labelledby="tab-simple">
   <p class="resumen" id="resumen"></p>
@@ -133,18 +142,36 @@
     <summary>Vías de cobro: matriz comparativa</summary>
     <div class="scroll">
       <table>
-        <thead><tr><th>Criterio</th><th>A · Partida inmobiliaria (TGI/TSG)</th><th>B · Boleta EDESA / ENRESP</th><th class="rec">C · Híbrido (recomendado)</th></tr></thead>
+        <thead><tr><th>Criterio</th><th class="rec">A · Liquidación municipal junto a la TGI (recomendado)</th><th>B · Factura de EDESA</th></tr></thead>
         <tbody>
-          <tr><th>Dónde se ancla la deuda</th><td>En el inmueble</td><td>En el usuario del servicio eléctrico</td><td class="rec">En el inmueble</td></tr>
-          <tr><th>Título ejecutivo</th><td>Directo (boleta de deuda municipal)</td><td>No debe presumirse</td><td class="rec">Directo, vía TGI/TSG</td></tr>
-          <tr><th>Marco a observar</th><td>Ordenanza Tributaria</td><td>Res. Nac. 267/24; convenio municipal y ENRESP Res. 1590/24; causa pendiente en la CSJN</td><td class="rec">Ambos, con EDESA condicionada</td></tr>
-          <tr><th>Riesgo de freno judicial</th><td>Bajo a medio</td><td>Alto</td><td class="rec">Bajo para el proyecto: si cae EDESA, sigue TGI/TSG</td></tr>
-          <tr><th>Eficacia de cobro esperada</th><td>Media (depende de la morosidad)</td><td>Alta mientras esté habilitada</td><td class="rec">Media a alta</td></tr>
-          <tr><th>Dependencia de terceros</th><td>No</td><td>Sí</td><td class="rec">Solo como boca de pago</td></tr>
+          <tr><th>Dónde se ancla la deuda</th><td class="rec">En el inmueble (Unidad Urbana)</td><td>En el suministro eléctrico (NIS)</td></tr>
+          <tr><th>Título ejecutivo</th><td class="rec">Boleta de deuda municipal (a confirmar por Procuración)</td><td>No debe presumirse</td></tr>
+          <tr><th>Marco a observar</th><td class="rec">Ordenanza del cargo y Ordenanza Tributaria</td><td>ENRESP 1602/26 y 1685/26; Ley 8457; Res. Nac. 267/24</td></tr>
+          <tr><th>¿Puede incluir hoy el cesto?</th><td class="rec">Sí, una vez aprobada la ordenanza</td><td>No: requeriría autorización expresa del ENRESP</td></tr>
+          <tr><th>Riesgo de freno judicial</th><td class="rec">Bajo a medio</td><td>Alto</td></tr>
+          <tr><th>Eficacia de cobro esperada</th><td class="rec">Media (depende de la morosidad)</td><td>Mayor, pero el usuario puede pedir pago separado y no hay corte</td></tr>
+          <tr><th>Dependencia de terceros</th><td class="rec">No</td><td>Sí (EDESA y ENRESP)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota">Regla de diseño: en la boleta de EDESA el concepto va separado, con pago diferenciado y sin riesgo de corte del suministro por su falta de pago. Riesgos y eficacia son una valoración cualitativa del equipo, pendiente de dictamen.</p>
+    <p class="nota">Riesgos y eficacia son una valoración cualitativa, pendiente de dictamen.</p>
+
+    <h3>Por qué la cuota no se esconde en la TGI general</h3>
+    <p>Se propone liquidarla como <strong>renglón individualizado por Unidad Urbana</strong>, junto a la TGI y fuera de su alícuota:</p>
+    <ul>
+      <li>Es un reintegro o convenio por un bien concreto, no una tasa general.</li>
+      <li>Termina cuando se paga (36 a 60 cuotas); una alícuota no tiene ese final.</li>
+      <li>El vecino ve qué paga, y quien ya tiene un cesto apto no paga nada.</li>
+      <li>El FRIS puede rendir cuentas de cada peso cobrado.</li>
+      <li>No viaja a la factura de luz dentro de un concepto autorizado para otra cosa.</li>
+    </ul>
+
+    <h3>Qué dicen las normas revisadas (diciembre 2026)</h3>
+    <ul>
+      <li><b>Res. General 26/2025 (Municipalidad):</b> según la página oficial del trámite, permite al titular pedir que la TGI y el Impuesto Inmobiliario Urbano salgan de la factura de EDESA y se paguen aparte, sin costo. No se pudo consultar el texto de la resolución.</li>
+      <li><b>Res. ENRESP 1602/26, rectificada por la 1685/26:</b> autoriza incluir en la factura de EDESA tres conceptos municipales (Tasa Municipal, Tasa de Protección de Bienes y Personas e Impuesto Inmobiliario). La rectificación quitó la exigencia de un acuerdo previo. El cargo por cestos no está entre ellos.</li>
+      <li><b>Ley Provincial 8457:</b> el tope del IPC (art. 1) rige para las tarifas de agua y energía, <strong>no es un tope para las tasas municipales</strong>. El ENRESP lo usa como referencia para revisar la autorización si los aumentos tributarios son desproporcionados. El art. 4 permite pedir el cobro separado e impide cortar el servicio por falta de pago de estos conceptos.</li>
+    </ul>
   </details>
 
   <details class="tarjeta" open>
@@ -183,8 +210,8 @@
       <li><b>Ámbito y gradualidad.</b> Aplicación por polígono hidráulico, comenzando por las cuencas de peligrosidad muy alta y el entorno de las 10 obras prioritarias.</li>
       <li><b>Obligación de equipamiento sanitario-pluvial en vía pública.</b> A cargo del frentista, fundada en el poder de policía edilicio y sanitario.</li>
       <li><b>Especificación técnica.</b> La del pliego homologado (ver abajo), con colores según Res. Provincial 126/21.</li>
-      <li><b>Opción y plazo.</b> 30 días desde la intimación para instalar un cesto propio; vencidos, se provee el municipal.</li>
-      <li><b>Cargo en cuotas.</b> En ambos supuestos, 36 a 60 cuotas expresadas en UT, ancladas a la partida (TGI/TSG), con título ejecutivo.
+      <li><b>Opción y plazo.</b> 30 días desde la intimación para instalar un cesto propio; vencidos, se provee el municipal. Quien ya tenga un cesto en altura que cumpla la especificación queda cumplido.</li>
+      <li><b>Cargo en cuotas.</b> En ambos supuestos, 36 a 60 cuotas expresadas en UT, ancladas a la partida (TGI/TSG), liquidadas como renglón individualizado por Unidad Urbana, con título ejecutivo.
         <ul>
           <li><b>Convenio de adhesión en cuotas:</b> cuando el frentista solicita el cesto municipal dentro de los 30 días.</li>
           <li><b>Reintegro por ejecución subsidiaria:</b> cuando vence el plazo sin instalación.</li>
@@ -194,7 +221,7 @@
       <li><b>Obras nuevas y habilitaciones.</b> El cesto es requisito para el final de obra y la habilitación comercial.</li>
       <li><b>Ejecución subsidiaria y mora.</b> El municipio instala a costa del obligado; el saldo impago genera interés resarcitorio y se cobra por apremio sobre la partida.</li>
       <li><b>Sanciones.</b> Escala progresiva en UT; agravante por arrojo en canales y bocas de tormenta.</li>
-      <li><b>Recaudación complementaria.</b> Facultad de convenir bocas de cobro, sujeta a la normativa vigente; su suspensión no afecta la obligación.</li>
+      <li><b>Recaudación complementaria.</b> Cualquier cobro a través de terceros requiere la autorización regulatoria que corresponda; su falta o suspensión no afecta la obligación.</li>
       <li><b>Sin mayor planta.</b> La ejecución se realiza con personal y estructuras existentes.</li>
       <li><b>Educación y evaluación.</b> Material escolar digital e informe anual hasta 2040.</li>
     </ol>
