@@ -116,7 +116,7 @@
     const formulas = [
       ["Cobertura", "cestos ÷ 182.329 × 100", `${num(r.cestos)} ÷ 182.329 = ${num(r.cobertura, 2)} %`],
       ["Cestos financiados", "cestos × (1 − % privado)", `${num(r.cestos)} × (1 − ${num(p.pctPrivado)} %) = ${num(r.financiados)}`],
-      ["Cuota en ARS (interés 0 %)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
+      ["Cuota en ARS (sin interés financiero adicional, 0 %; actualización trimestral según la UT municipal vigente)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
       ["Cuota en UT", "cuota ARS ÷ UT", `${ars(r.cuotaARS)} ÷ ${num(p.ut, 2)} = ${num(r.cuotaUT, 3)} UT`],
       ["Capital inicial municipal", "financiados × costo unitario", `${num(r.financiados)} × ${ars(p.costoUnitario)} = ${ars(r.inversionMuniARS)}`],
       ["Peso sobre el mantenimiento", "inversión ÷ tipo de cambio ÷ USD 12 M", `${millones(r.inversionMuniUSD, "USD")} ÷ USD 12 M = ${num(r.pctMantenimiento, 2)} %`],
