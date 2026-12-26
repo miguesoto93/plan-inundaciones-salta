@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha escolar · Que la basura no llegue al desagüe</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .linea { border-bottom: 1px solid var(--linea); height: 2.2rem; }
+    @media print {
+      :root { --fondo: #fff; --tarjeta: #fff; --texto: #000; --suave: #333; --linea: #999; --acento: #000; }
+      .no-imprimir { display: none; }
+      body { font-size: 12px; }
+      .tarjeta { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="no-imprimir"><a href="index.html">← Volver</a></p>
+  <p class="no-imprimir"><button class="boton" onclick="window.print()">Imprimir o guardar como PDF</button></p>
+  <p class="aviso">Material de una propuesta de trabajo · No es material oficial</p>
+  <h1>Que la basura no llegue al desagüe</h1>
+
+  <section class="tarjeta">
+    <h2>El camino del agua</h2>
+    <p><strong>Lluvia → rejas y bocas de tormenta → caños → canales → ríos Arenales y Mojotoro.</strong></p>
+    <p>Si una bolsa o una botella tapa la entrada, el agua se queda en la calle. En Salta, la mayor parte de la lluvia del año cae entre diciembre y marzo.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Cuatro hábitos</h2>
+    <ol>
+      <li>Saco la basura en el día y horario de recolección.</li>
+      <li>La dejo dentro del cesto, con la tapa cerrada. Nunca en la vereda ni en la cuneta.</li>
+      <li>Separo: lo reciclable, limpio y seco, aparte del resto (verde: reciclables; negro: basura).</li>
+      <li>Nunca tiro nada a un canal ni a una boca de tormenta.</li>
+    </ol>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Actividad: detectives del agua (20 minutos)</h2>
+    <p>Dibujá tu cuadra con un adulto. Marcá las rejas o bocas de tormenta, los cestos y los lugares donde se junta basura. No toques residuos ni bajes a la calle.</p>
+    <p>¿Dónde se junta agua cuando llueve?</p><div class="linea"></div>
+    <p>¿Qué puede hacer tu familia esta semana?</p><div class="linea"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Para docentes</h2>
+    <p>Puede usarse en Ciencias Naturales o Formación Ciudadana. Objetivo: relacionar la disposición de residuos con las inundaciones del barrio. Repetir al inicio de cada ciclo lectivo y antes de las lluvias.</p>
+  </section>
+</main>
+</body>
+</html>

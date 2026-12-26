@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIHGU Salta · Cestos en altura y Plan Hídrico 2040</title>
+  <meta name="description" content="Propuesta: cestos anti-arrastre en las cuencas de mayor riesgo, sin nuevos sueldos. Simulador interactivo.">
+  <meta property="og:title" content="PIHGU Salta: la basura fuera del desagüe">
+  <meta property="og:description" content="Simulador de la propuesta de cestos en altura, integrada al Plan Hídrico 2040.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <p class="aviso">Propuesta de trabajo · No es un sitio oficial de la Municipalidad de Salta</p>
+  <h1>Que la basura no llegue al desagüe</h1>
+  <p class="bajada">PIHGU Salta: cestos anti-arrastre en las cuencas de mayor riesgo, como complemento de las obras del Plan Hídrico 2040. Sin nuevos sueldos ni nuevas estructuras.</p>
+  <div class="modos" role="tablist" aria-label="Modo de vista">
+    <button role="tab" id="tab-simple" aria-controls="vista-simple" aria-selected="true">Vista simple</button>
+    <button role="tab" id="tab-tecnica" aria-controls="vista-tecnica" aria-selected="false">Técnica, legal y económica</button>
+  </div>
+</header>
+
+<main>
+<noscript><p class="nota alerta">Este simulador necesita JavaScript.</p></noscript>
+
+<!-- ===================== VISTA SIMPLE ===================== -->
+<section id="vista-simple" role="tabpanel" aria-labelledby="tab-simple">
+  <p class="resumen" id="resumen"></p>
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><span>Cuota por frentista</span><strong id="k-cuota"></strong><small id="k-cuota-ut"></small></div>
+    <div class="kpi"><span>Cobertura de la ciudad</span><strong id="k-cobertura"></strong><small>sobre 182.329 viviendas</small></div>
+    <div class="kpi"><span>Capital inicial del municipio</span><strong id="k-inversion"></strong><small id="k-inversion-usd"></small></div>
+    <div class="kpi"><span>Residuos en altura, dic–mar</span><strong id="k-toneladas"></strong><small>estimación, no medición</small><small id="k-toneladas-ev"></small></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>1 · ¿Dónde?</h2>
+    <div id="etapas" class="chips" role="group" aria-label="Etapa o sector"></div>
+    <p id="detalle-etapa" class="nota"></p>
+    <p class="nota">La distribución inicial proporcional a la inversión en obras del Plan 2040 es una <strong>aproximación preliminar</strong>. El despliegue real debe ponderar la densidad de frentes y los puntos históricos de obstrucción de rejas e imbornales.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>2 · ¿Cuántos, a qué costo y en cuántas cuotas?</h2>
+    <label for="cestos">Cestos a instalar: <strong id="cestos-valor"></strong></label>
+    <input type="range" id="cestos" step="10">
+    <label for="costo">Costo unitario estimado, provisto e instalado (ARS)</label>
+    <input type="number" id="costo" min="0" step="5000" inputmode="numeric">
+    <span class="etiqueta">Plazo de las cuotas</span>
+    <div id="plazos" class="chips" role="group" aria-label="Plazo en meses">
+      <button data-plazo="36">36 meses</button>
+      <button data-plazo="48" aria-pressed="true">48 meses</button>
+      <button data-plazo="60">60 meses</button>
+    </div>
+    <p class="destacado" id="vivo" aria-hidden="true"></p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>¿Cuánto capital hace falta y cuánto vuelve?</h2>
+    <p class="nota">El municipio adelanta la compra. El Fondo Rotatorio (FRIS) recupera en cuotas y, sobre la mora, por apremio contra la partida inmobiliaria.</p>
+    <div class="barra-fila"><span>En término</span><div class="pista"><i id="barra-termino"></i></div><b id="barra-termino-v"></b></div>
+    <div class="barra-fila"><span>Por apremio</span><div class="pista"><i id="barra-apremio"></i></div><b id="barra-apremio-v"></b></div>
+    <div class="barra-fila"><span>No vuelve</span><div class="pista"><i id="barra-perdida"></i></div><b id="barra-perdida-v"></b></div>
+    <p class="destacado" id="frase-fris"></p>
+    <p class="nota">A valores de hoy. Lo recuperado por apremio llega más tarde que el plazo de las cuotas.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>¿Cuánto pesa frente al mantenimiento del Plan 2040?</h2>
+    <p class="nota">Capital inicial municipal, por única vez, comparada con los USD 12 M que el Plan prevé <em>cada año</em>.</p>
+    <div class="barra-fila"><span>Cestos</span><div class="pista"><i id="barra-cestos"></i></div><b id="barra-cestos-v"></b></div>
+    <div class="barra-fila"><span>Mant. anual</span><div class="pista"><i style="width:100%"></i></div><b>USD 12 M</b></div>
+    <p class="destacado" id="frase-mant"></p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Escenario de residuos (supuestos editables)</h2>
+    <div id="escenarios" class="chips" role="group" aria-label="Escenario">
+      <button data-esc="conservador">Conservador</button>
+      <button data-esc="medio" aria-pressed="true">Medio</button>
+      <button data-esc="alto">Alto</button>
+    </div>
+    <div class="grilla3">
+      <label>Kg por cesto y día<input type="number" id="kgdia" min="0" step="0.1" inputmode="decimal"></label>
+      <label>% de días de uso correcto<input type="number" id="uso" min="0" max="100" step="5" inputmode="numeric"></label>
+      <label>% que habría ido al desagüe<input type="number" id="arrastre" min="0" max="100" step="1" inputmode="numeric"></label>
+    </div>
+    <p class="nota">Son hipótesis de trabajo, no mediciones. El piloto sirve para reemplazarlas por datos pesados.</p>
+  </div>
+
+  <div class="tarjeta decision">
+    <h2>La decisión que se pide</h2>
+    <p>Autorizar un <strong>piloto de 500 a 1.000 cestos</strong> antes de escalar, y enviar al Concejo Deliberante la ordenanza que lo respalda. El piloto mide costo real, adhesión, cobranza y residuos retenidos.</p>
+    <ul>
+      <li>Sin contrataciones: limpian las cuadrillas actuales y fiscalizan los inspectores en sus recorridos de siempre.</li>
+      <li>Equipar el frente es obligatorio: el frentista instala un cesto propio homologado o, si no lo hace, el municipio lo coloca y se reintegra en cuotas largas.</li>
+      <li>Lo que se cobra vuelve a un fondo que repone cestos (FRIS).</li>
+      <li>Los cestos ayudan a que los desagües funcionen; no reemplazan las obras.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== VISTA TÉCNICA ===================== -->
+<section id="vista-tecnica" role="tabpanel" aria-labelledby="tab-tecnica" hidden>
+
+  <details class="tarjeta" open>
+    <summary>Supuestos económicos editables</summary>
+    <div class="grilla2">
+      <label>Valor de la UT municipal (ARS)<input type="number" id="ut" min="1" step="0.01" inputmode="decimal"></label>
+      <label>Tipo de cambio (ARS por USD)<input type="number" id="tc" min="1" step="10" inputmode="numeric"></label>
+      <label>% que instala cesto privado<input type="number" id="privado" min="0" max="100" step="5" inputmode="numeric"></label>
+      <label>% de morosidad<input type="number" id="mora" min="0" max="100" step="5" inputmode="numeric"></label>
+      <label>% de recupero por mora sobre partida inmobiliaria<input type="number" id="recmora" min="0" max="100" step="5" inputmode="numeric"></label>
+    </div>
+    <p class="nota">UT dic-2026: ARS 856,61 (ajuste trimestral IPC-NOA, Ord. Tributaria 16.500). Proyección ene-2027: ≈ ARS 890. No es la UT provincial de DGR.</p>
+  </details>
+
+  <details class="tarjeta" open>
+    <summary>Fórmulas con los valores actuales</summary>
+    <p class="nota">Cantidad, costo, plazo y escenario se eligen en la Vista simple.</p>
+    <dl id="formulas" class="formulas"></dl>
+  </details>
+
+  <details class="tarjeta" open>
+    <summary>Encuadre jurídico</summary>
+    <p><strong>Eje principal:</strong> obligación de equipamiento sanitario-pluvial en vía pública con reintegro en cuotas por ejecución subsidiaria, fundada en el poder de policía edilicio y sanitario.</p>
+    <p class="nota">Referencia doctrinaria secundaria: la contribución de mejoras. No se la usa como base del cargo, porque suele aplicarse a obra pública que valoriza el inmueble.</p>
+  </details>
+
+  <details class="tarjeta" open>
+    <summary>Vías de cobro: matriz comparativa</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Criterio</th><th>A · Partida inmobiliaria (TGI/TSG)</th><th>B · Boleta EDESA / ENRESP</th><th class="rec">C · Híbrido (recomendado)</th></tr></thead>
+        <tbody>
+          <tr><th>Dónde se ancla la deuda</th><td>En el inmueble</td><td>En el usuario del servicio eléctrico</td><td class="rec">En el inmueble</td></tr>
+          <tr><th>Título ejecutivo</th><td>Directo (boleta de deuda municipal)</td><td>No debe presumirse</td><td class="rec">Directo, vía TGI/TSG</td></tr>
+          <tr><th>Marco a observar</th><td>Ordenanza Tributaria</td><td>Res. Nac. 267/24; convenio municipal y ENRESP Res. 1590/24; causa pendiente en la CSJN</td><td class="rec">Ambos, con EDESA condicionada</td></tr>
+          <tr><th>Riesgo de freno judicial</th><td>Bajo a medio</td><td>Alto</td><td class="rec">Bajo para el proyecto: si cae EDESA, sigue TGI/TSG</td></tr>
+          <tr><th>Eficacia de cobro esperada</th><td>Media (depende de la morosidad)</td><td>Alta mientras esté habilitada</td><td class="rec">Media a alta</td></tr>
+          <tr><th>Dependencia de terceros</th><td>No</td><td>Sí</td><td class="rec">Solo como boca de pago</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Regla de diseño: en la boleta de EDESA el concepto va separado, con pago diferenciado y sin riesgo de corte del suministro por su falta de pago. Riesgos y eficacia son una valoración cualitativa del equipo, pendiente de dictamen.</p>
+  </details>
+
+  <details class="tarjeta" open>
+    <summary>Escala de sanciones en UT</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Situación</th><th>UT</th><th>ARS</th><th>Alcance</th></tr></thead>
+        <tbody id="sanciones"></tbody>
+      </table>
+    </div>
+    <p class="nota">Los tramos domiciliarios (10 a 200 UT) son una <strong>propuesta</strong> a validar. El rango 500–3.000 UT se reserva para arrojo intencional en el sistema pluvial.</p>
+  </details>
+
+  <details class="tarjeta" open>
+    <summary>Checklist de cumplimiento legal</summary>
+    <ul class="checklist">
+      <li class="ok"><b>Costo salarial cero.</b> Sin patrullas, sin Responsables de Grupo, sin nuevos inspectores ni ampliación del CCM.</li>
+      <li class="ok"><b>Intimación previa de 30 días</b> antes de toda multa o ejecución.</li>
+      <li class="ok"><b>Derecho de opción:</b> cesto privado homologado o cesto municipal en 36 a 60 cuotas.</li>
+      <li class="ok"><b>Ejecución subsidiaria</b> ante incumplimiento, con cargo a la partida.</li>
+      <li class="ok"><b>Exigencia en finales de obra y habilitaciones comerciales.</b></li>
+      <li class="ok"><b>No confiscatoriedad:</b> escala gradual y proporcional.</li>
+      <li class="ok"><b>Provisión por pliego homologado</b> (licitación mayorista o proveedor certificado).</li>
+      <li class="pend"><b>Pendiente · Ordenanza del Concejo.</b> El cargo y las multas requieren norma del Concejo, no un decreto.</li>
+      <li class="pend"><b>Pendiente · Dictamen de Procuración</b> sobre el encuadre, incluido el caso del frentista que pide el cesto municipal antes de vencer el plazo (no hay incumplimiento que subsidiar: requeriría adhesión con convenio de pago).</li>
+      <li class="pend"><b>Pendiente · Audiencia y descargo</b> ante el Tribunal de Faltas en el procedimiento.</li>
+      <li class="pend"><b>Pendiente · Eximiciones o quitas</b> para hogares vulnerables.</li>
+      <li class="pend"><b>Pendiente · Verificar vigencia</b> de las normas citadas al momento de presentar.</li>
+    </ul>
+  </details>
+
+  <details class="tarjeta">
+    <summary>Articulado base sugerido para la ordenanza</summary>
+    <ol class="articulos">
+      <li><b>Objeto.</b> Programa de cestos anti-arrastre como medida de higiene urbana y prevención hídrica, integrado al Plan Hídrico 2040.</li>
+      <li><b>Ámbito y gradualidad.</b> Aplicación por polígono hidráulico, comenzando por las cuencas de peligrosidad muy alta y el entorno de las 10 obras prioritarias.</li>
+      <li><b>Obligación de equipamiento sanitario-pluvial en vía pública.</b> A cargo del frentista, fundada en el poder de policía edilicio y sanitario.</li>
+      <li><b>Especificación técnica.</b> La del pliego homologado (ver abajo), con colores según Res. Provincial 126/21.</li>
+      <li><b>Opción y plazo.</b> 30 días desde la intimación para instalar un cesto propio; vencidos, se provee el municipal.</li>
+      <li><b>Reintegro por ejecución subsidiaria.</b> 36 a 60 cuotas expresadas en UT, ancladas a la partida (TGI/TSG), con título ejecutivo.</li>
+      <li><b>Fondo Rotatorio (FRIS).</b> Cuenta de afectación específica, con informe trimestral público.</li>
+      <li><b>Obras nuevas y habilitaciones.</b> El cesto es requisito para el final de obra y la habilitación comercial.</li>
+      <li><b>Ejecución subsidiaria y mora.</b> El municipio instala a costa del obligado; el saldo impago genera interés resarcitorio y se cobra por apremio sobre la partida.</li>
+      <li><b>Sanciones.</b> Escala progresiva en UT; agravante por arrojo en canales y bocas de tormenta.</li>
+      <li><b>Recaudación complementaria.</b> Facultad de convenir bocas de cobro, sujeta a la normativa vigente; su suspensión no afecta la obligación.</li>
+      <li><b>Sin mayor planta.</b> La ejecución se realiza con personal y estructuras existentes.</li>
+      <li><b>Educación y evaluación.</b> Material escolar digital e informe anual hasta 2040.</li>
+    </ol>
+  </details>
+
+  <details class="tarjeta">
+    <summary>Especificación anti-arrastre</summary>
+    <ul>
+      <li>Capacidad mínima de 50 litros.</li>
+      <li>Acero galvanizado o metal antivandálico, con tapa anti-pluvial.</li>
+      <li>Anclaje firme, elevado por encima de la línea de escorrentía.</li>
+      <li>Ubicación alejada del imbornal.</li>
+      <li>Código Armonizado de Colores (Res. Provincial 126/21).</li>
+    </ul>
+    <p class="nota">Falta fijar en el pliego la altura mínima según la escorrentía de cada cuenca, el drenaje del cesto y la garantía.</p>
+  </details>
+
+  <details class="tarjeta">
+    <summary>Plan Hídrico 2040 y despliegue por cuenca</summary>
+    <p>74 cuencas urbanas: <strong>11 muy alta</strong>, 26 alta, 23 media, 14 baja. 90 obras por USD 1.226 M. El 80 % de la lluvia anual cae de diciembre a marzo (SMN Salta Aero 1991–2020). Reservorios obligatorios en obras de más de 300 m².</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Período</th><th>Peligrosidad</th><th>Inversión</th></tr></thead>
+        <tbody>
+          <tr><td>2027–2031</td><td>Muy alta y complementarias</td><td>USD 216 M</td></tr>
+          <tr><td>2031–2035</td><td>Alta</td><td>USD 538 M</td></tr>
+          <tr><td>2036–2040</td><td>Media y baja</td><td>USD 472 M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Reparto territorial: la proporción según inversión en obras es preliminar; el despliegue real debe ponderar densidad de frentes y puntos históricos de obstrucción de rejas e imbornales.</p>
+    <h3>10 obras prioritarias: zonas de despliegue de los cestos</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>N.º</th><th>Obra</th><th>Zona</th><th>USD M</th></tr></thead>
+        <tbody id="obras"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== EDUCACIÓN ===================== -->
+<section class="tarjeta">
+  <h2>Escuelas: el hábito que sostiene el 2040</h2>
+  <p>Material digital para las escuelas de las cuencas piloto. Lo usan los docentes dentro de sus clases habituales, sin cargos ni sueldos nuevos.</p>
+  <p><a class="boton" href="material-escolar.html">Ver e imprimir la ficha escolar</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Fuentes: Plan Hídrico Ciudad de Salta 2040 (Secretaría de Obras Públicas), PIHGU-Salta 2025 y Censo INDEC 2022. Parámetros actualizados a diciembre de 2026. Las cifras de costo, cambio, adhesión, morosidad, recupero por mora y residuos son supuestos.</p>
+  <p>Nota sobre la fuente: la presentación oficial del Plan 2040 indica que el mantenimiento preventivo está en marcha hace «tres años» en una página y hace «cuatro años» en otra. Conviene confirmar la cifra.</p>
+</footer>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

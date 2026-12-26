@@ -1,0 +1,38 @@
+# Documentos de referencia: no se publican
+*.pdf
+*.PDF
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.docm
+*.xlsm
+*.pptm
+*.dotx
+*.xltx
+*.potx
+*.rtf
+*.odt
+*.ods
+*.odp
+*.csv
+
+# Temporales y archivos del sistema
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local
+.claude/
+.vscode/
+.env
+node_modules/
