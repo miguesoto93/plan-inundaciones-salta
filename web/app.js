@@ -41,16 +41,15 @@
       texto = "5.000 a 7.000 cestos (2,7 % a 3,8 %) en las 11 cuencas de peligrosidad muy alta y las zonas de las 10 obras prioritarias.";
     } else {
       const obras = OBRAS.filter(o => o[2] === e.id).map(o => o[1]);
-      texto = `Obras en zonas alta y muy alta: USD ${e.usd} M. ` +
-        (obras.length ? `Prioritarias: ${obras.join(", ")}. ` : "Sin obras entre las 10 prioritarias. ") +
-        `Cantidad sugerida: ${num(e.def)} cestos (reparto de ${num(SUPUESTOS.baseSector)} proporcional a la inversión; preliminar).`;
+      texto = (obras.length ? `Obras prioritarias de la zona: ${obras.join(", ")}. ` : "La zona no tiene obras entre las 10 prioritarias. ") +
+        `Cestos preliminares: reparto de ${num(SUPUESTOS.baseSector)} en proporción a la inversión en obras.`;
     }
     $("detalle-etapa").textContent = texto;
   }
 
   ETAPAS.forEach(e => {
     const b = document.createElement("button");
-    b.textContent = e.usd ? `${e.nombre} · USD\u00a0${e.usd}\u00a0M` : `${e.nombre} ${num(e.min)}–${num(e.max)}`;
+    b.textContent = e.usd ? e.nombre : `${e.nombre} ${num(e.min)}–${num(e.max)}`;
     b.setAttribute("aria-pressed", String(e === etapa));
     b.addEventListener("click", () => { marcar($("etapas"), b); elegirEtapa(e); pintar(); });
     $("etapas").appendChild(b);
@@ -93,39 +92,43 @@
     const r = calcular(p);
 
     $("cestos-valor").textContent = num(r.cestos);
-    $("resumen").textContent = `${etapa.usd ? "Zona " : ""}${etapa.nombre}: ${num(r.cestos)} cestos en altura. Esto es lo que implica:`;
-    $("vivo").textContent = `Cuota ${ars(r.cuotaARS)}/mes · Capital inicial ${millones(r.inversionMuniARS, "ARS")}`;
+    $("resumen").textContent = `${etapa.usd ? "Zona " : ""}${etapa.nombre}: simulación de ${num(r.cestos)} cestos en altura en total.`;
+    const enCestos = `${num(r.cestos)} cestos${etapa.usd && r.cestos === etapa.def ? " (asignación preliminar)" : ""}, por ${millones(r.inversionTotalARS, "ARS")} en total; de eso, el municipio adelanta ${millones(r.inversionMuniARS, "ARS")}`;
+    $("contexto-etapa").textContent = etapa.usd
+      ? `${etapa.nombre}: el Plan Hídrico 2040 invierte USD ${etapa.usd} M en obras. La simulación de cestos asigna ${enCestos}.`
+      : `Simulación de cestos: ${enCestos}.`;
+    $("vivo").textContent = `Cuota por frentista ${ars(r.cuotaARS)}/mes · Adelanto del municipio ${millones(r.inversionMuniARS, "ARS")}`;
     $("k-cuota").textContent = ars(r.cuotaARS) + "/mes";
-    $("k-cuota-ut").textContent = `${num(r.cuotaUT, 2)} UT durante ${plazo} meses`;
+    $("k-cuota-ut").textContent = `por mes y por cesto municipal, ${plazo} meses (${num(r.cuotaUT, 2)} UT, Unidades Tributarias)`;
     $("k-cobertura").textContent = num(r.cobertura, 2) + " %";
     $("k-inversion").textContent = millones(r.inversionMuniARS, "ARS");
-    $("k-inversion-usd").textContent = `≈ ${millones(r.inversionMuniUSD, "USD")} · con los privados: ${millones(r.inversionTotalARS, "ARS")}`;
+    $("k-inversion-usd").textContent = `≈ ${millones(r.inversionMuniUSD, "USD")} por ${num(r.financiados)} cestos municipales; se recupera ${num(r.pctSostenido)} % según los supuestos`;
     $("k-toneladas").textContent = num(r.toneladas, r.toneladas < 100 ? 1 : 0) + " t";
-    $("k-toneladas-ev").textContent = `${num(r.toneladasEvitadas, 1)} t dejarían de llegar al desagüe`;
+    $("k-toneladas-ev").textContent = `${num(r.toneladasEvitadas, 1)} t de ellas no llegarían al desagüe`;
 
     [["termino", r.recuperoEnTerminoARS], ["apremio", r.recuperoApremioARS], ["perdida", r.noRecuperadoARS]].forEach(([id, v]) => {
       $("barra-" + id).style.width = (r.inversionMuniARS ? v / r.inversionMuniARS * 100 : 0) + "%";
       $("barra-" + id + "-v").textContent = millones(v, "ARS");
     });
-    $("frase-fris").textContent = `Capital inicial: ${millones(r.inversionMuniARS, "ARS")}. Se sostiene con recupero: ${millones(r.recuperoTotalARS, "ARS")} (${num(r.pctSostenido, 1)} %).`;
+    $("frase-fris").textContent = `Adelanto del municipio: ${millones(r.inversionMuniARS, "ARS")}. Recuperable: ${millones(r.recuperoTotalARS, "ARS")} (${num(r.pctSostenido, 1)} %).`;
 
     $("barra-cestos").style.width = Math.min(100, r.pctMantenimiento) + "%";
     $("barra-cestos-v").textContent = millones(r.inversionMuniUSD, "USD");
     $("frase-mant").textContent = `Equivale al ${num(r.pctMantenimiento, 1)} % de un año de mantenimiento.`;
 
     const formulas = [
-      ["Cobertura", "cestos ÷ 182.329 × 100", `${num(r.cestos)} ÷ 182.329 = ${num(r.cobertura, 2)} %`],
-      ["Cestos financiados", "cestos × (1 − % privado)", `${num(r.cestos)} × (1 − ${num(p.pctPrivado)} %) = ${num(r.financiados)}`],
-      ["Cuota en ARS (sin interés financiero adicional, 0 %; actualización trimestral según la UT municipal vigente)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
-      ["Cuota en UT", "cuota ARS ÷ UT", `${ars(r.cuotaARS)} ÷ ${num(p.ut, 2)} = ${num(r.cuotaUT, 3)} UT`],
-      ["Capital inicial municipal", "financiados × costo unitario", `${num(r.financiados)} × ${ars(p.costoUnitario)} = ${ars(r.inversionMuniARS)}`],
+      ["Cobertura (total ciudad)", "cestos ÷ 182.329 × 100", `${num(r.cestos)} ÷ 182.329 = ${num(r.cobertura, 2)} %`],
+      ["Cestos que coloca el municipio", "cestos × (1 − % privado)", `${num(r.cestos)} × (1 − ${num(p.pctPrivado)} %) = ${num(r.financiados)}`],
+      ["Cuota por frentista en ARS (sin interés financiero adicional, 0 %; actualización trimestral según la UT municipal vigente)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
+      ["Cuota por frentista en Unidades Tributarias (UT)", "cuota ARS ÷ UT", `${ars(r.cuotaARS)} ÷ ${num(p.ut, 2)} = ${num(r.cuotaUT, 3)} UT`],
+      ["Adelanto del municipio", "financiados × costo unitario", `${num(r.financiados)} × ${ars(p.costoUnitario)} = ${ars(r.inversionMuniARS)}`],
       ["Peso sobre el mantenimiento", "inversión ÷ tipo de cambio ÷ USD 12 M", `${millones(r.inversionMuniUSD, "USD")} ÷ USD 12 M = ${num(r.pctMantenimiento, 2)} %`],
       ["Recupero mensual en término", "financiados × cuota × (1 − morosidad)", `${ars(r.recuperoMensualARS)} por mes; ${ars(r.recuperoEnTerminoARS)} en ${plazo} meses (valores de hoy)`],
-      ["Recupero por mora sobre la partida", "(capital − recupero en término) × % recupero por mora", `${ars(r.recuperoApremioARS)}`],
-      ["Sostenido por el FRIS", "en término + apremio", `${ars(r.recuperoTotalARS)} = ${num(r.pctSostenido, 1)} % del capital; no vuelve ${ars(r.noRecuperadoARS)}`],
+      ["Recupero por mora sobre el inmueble", "(capital − recupero en término) × % recupero por mora", `${ars(r.recuperoApremioARS)}`],
+      ["Recuperado por el Fondo Rotatorio (FRIS)", "en término + apremio", `${ars(r.recuperoTotalARS)} = ${num(r.pctSostenido, 1)} % del capital; no vuelve ${ars(r.noRecuperadoARS)}`],
       ["Capacidad de reposición (sin apremio)", "recupero anual ÷ costo unitario", `${num(r.reposicionAnual)} cestos por año`],
-      ["Residuos en altura", `cestos × kg/día × % uso × ${DATOS.diasEstivales} días ÷ 1.000`, `${num(r.toneladas, 1)} t (dic–mar)`],
-      ["Residuos evitados en desagüe", "residuos en altura × % de arrastre", `${num(r.toneladasEvitadas, 1)} t`],
+      ["Basura en los cestos (estimación dic–mar)", `cestos × kg/día × % uso × ${DATOS.diasEstivales} días ÷ 1.000`, `${num(r.toneladas, 1)} t (dic–mar)`],
+      ["Basura que no llega al desagüe (dic–mar)", "residuos en altura × % de arrastre", `${num(r.toneladasEvitadas, 1)} t`],
     ];
     $("formulas").innerHTML = formulas
       .map(([t, f, v]) => `<div><dt>${t}</dt><dd><code>${f}</code><br>${v}</dd></div>`).join("");
