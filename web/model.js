@@ -12,7 +12,7 @@
     planUSD: 1226e6,
     obras: 90,
     zonasAltaUSD: 706,            // millones, zonas alta + muy alta
-    diasEstivales: 121,           // 1-dic-2026 al 31-mar-2027
+    diasEstivales: 121,           // temporada completa dic–mar (31 + 31 + 28 + 31)
   };
 
   /* Editables: supuestos a validar con datos internos. */
@@ -21,7 +21,7 @@
     tipoCambio: 1600,             // ARS por USD
     pctPrivado: 30,               // % de frentistas que instalan cesto propio
     pctMorosidad: 20,             // % de cuotas no cobradas en término
-    pctRecuperoMora: 50,          // % del saldo moroso recuperado (apremio sobre la partida + interés resarcitorio)
+    pctRecuperoMora: 50,          // % del saldo moroso recuperado (apremio sobre la partida; sin interés ni costos)
     baseSector: 6000,             // cestos a repartir entre sectores (preliminar: falta ponderar frentes y obstrucciones)
   };
 
@@ -66,7 +66,7 @@
     { nivel: "Incumplimiento domiciliario",     min: 10,  max: 30,   nota: "Vencido el plazo. Se suma la ejecución subsidiaria." },
     { nivel: "Primera reincidencia",            min: 30,  max: 80,   nota: "Dentro de los 12 meses." },
     { nivel: "Reincidencia reiterada / comercios", min: 80, max: 200, nota: "Graduable por capacidad contributiva y daño." },
-    { nivel: "Arrojo intencional de voluminosos o escombros en canales y bocas de tormenta", min: 500, max: 3000, nota: "Rango severo, exclusivo para esta conducta.", grave: true },
+    { nivel: "Arrojo intencional de voluminosos o escombros en canales y bocas de tormenta", min: 500, max: 3000, nota: "Rango severo, exclusivo para esta conducta. Sin emplazamiento previo; con acta de constatación, notificación y descargo.", grave: true },
   ];
 
   /* Cálculo principal. Todos los porcentajes entran como 0–100. */

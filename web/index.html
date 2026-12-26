@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIHGU Salta · Cestos en altura y Plan Hídrico 2040</title>
   <meta name="description" content="Propuesta: cestos anti-arrastre en las cuencas de mayor riesgo, sin nuevos sueldos. Simulador interactivo.">
-  <meta property="og:title" content="PIHGU Salta: la basura fuera del desagüe">
+  <meta property="og:title" content="PIHGU Salta (propuesta no oficial): la basura fuera del desagüe">
   <meta property="og:description" content="Simulador de la propuesta de cestos en altura, integrada al Plan Hídrico 2040.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0b4f6c">
@@ -29,8 +29,8 @@
   <h2 id="pasos-titulo">Cómo funciona en 3 pasos</h2>
   <ol class="pasos">
     <li><b>El problema está en la bocacalle.</b> La basura suelta tapa rejas y bocas de tormenta, y el agua queda en la calle.</li>
-    <li><b>30 días para resolverlo.</b> El frentista (titular del inmueble) recibe un aviso. Si tu frente ya tiene un cesto en altura apto, no tenés que hacer nada. Si no, instalás uno o pedís el municipal en cuotas; vencido el plazo, lo coloca el municipio. Sin personal nuevo.</li>
-    <li><b>Cobro a la vista.</b> Un renglón separado para cada Unidad Urbana (cada inmueble del catastro), junto a la TGI (Tasa General de Inmuebles): nunca mezclado en la alícuota general ni con riesgo de corte de luz.</li>
+    <li><b>30 días para resolverlo.</b> El frentista (en principio, el titular del inmueble; falta definir el caso de inquilinos y poseedores) recibe una intimación. Si tu frente ya tiene un cesto en altura apto, no tenés que hacer nada. Si no, en esos 30 días instalás uno o pedís el municipal en cuotas; si no hacés ninguna de las dos cosas, lo coloca el municipio. Sin personal nuevo.</li>
+    <li><b>Cobro a la vista.</b> Un renglón separado para cada Unidad Urbana (cada inmueble del catastro) en la liquidación municipal, junto a la TGI (Tasa General de Inmuebles): nunca mezclado en la alícuota general ni con riesgo de corte de luz. Mientras no haya autorización regulatoria para cobrar el cesto dentro de la factura de EDESA, su renglón se emite en una liquidación municipal separada, aun si tu TGI llega incluida en EDESA.</li>
   </ol>
 </section>
 
@@ -39,7 +39,7 @@
   <p class="resumen" id="resumen"></p>
   <div class="kpis" aria-live="polite">
     <div class="kpi"><span>Cuota de cada frentista</span><strong id="k-cuota"></strong><small id="k-cuota-ut"></small></div>
-    <div class="kpi"><span>Total ciudad: cobertura</span><strong id="k-cobertura"></strong><small>de las 182.329 viviendas (Censo 2022) tendrían cesto</small></div>
+    <div class="kpi"><span>Total ciudad: cestos por cada 100 viviendas</span><strong id="k-cobertura"></strong><small>referencia sobre 182.329 viviendas (Censo 2022); no equivale a inmuebles alcanzados</small></div>
     <div class="kpi"><span>Adelanto del municipio</span><strong id="k-inversion"></strong><small id="k-inversion-usd"></small></div>
     <div class="kpi"><span>Temporada dic–mar: basura en los cestos</span><strong id="k-toneladas"></strong><small>estimación sumando todos los cestos simulados</small><small id="k-toneladas-ev"></small></div>
   </div>
@@ -71,12 +71,12 @@
 
   <div class="tarjeta">
     <h2>Adelanto del municipio: ¿cuánto vuelve?</h2>
-    <p class="nota">Montos totales de los cestos que coloca el municipio. Él adelanta la compra y el Fondo Rotatorio de Infraestructura Sanitaria (FRIS), una cuenta que solo sirve para cestos, la recupera en cuotas. Lo impago se reclama por vía judicial (apremio) sobre el inmueble.</p>
+    <p class="nota">Montos totales de los cestos que coloca el municipio. Él adelanta la compra y el Fondo Rotatorio de Infraestructura Sanitaria (FRIS), una cuenta que solo sirve para cestos, la recupera en cuotas. Para lo impago se propone el cobro judicial (apremio) sobre el inmueble; su procedencia está pendiente de dictamen.</p>
     <div class="barra-fila"><span>Pago en fecha</span><div class="pista"><i id="barra-termino"></i></div><b id="barra-termino-v"></b></div>
     <div class="barra-fila"><span>Por apremio</span><div class="pista"><i id="barra-apremio"></i></div><b id="barra-apremio-v"></b></div>
     <div class="barra-fila"><span>No vuelve</span><div class="pista"><i id="barra-perdida"></i></div><b id="barra-perdida-v"></b></div>
     <p class="destacado" id="frase-fris"></p>
-    <p class="nota">A valores de hoy. Lo recuperado por apremio llega más tarde que el plazo de las cuotas.</p>
+    <p class="nota">Montos calculados con la UT (Unidad Tributaria) de hoy. No descuentan la demora ni los costos del apremio; por eso el porcentaje que vuelve no cambia con el plazo elegido. Lo recuperado por apremio llega más tarde que el plazo de las cuotas.</p>
   </div>
 
   <div class="tarjeta">
@@ -99,18 +99,19 @@
       <label>% de días de uso correcto<input type="number" id="uso" min="0" max="100" step="5" inputmode="numeric"></label>
       <label>% que habría ido al desagüe<input type="number" id="arrastre" min="0" max="100" step="1" inputmode="numeric"></label>
     </div>
-    <p class="nota">Son hipótesis de trabajo, no mediciones. El piloto sirve para reemplazarlas por datos pesados.</p>
+    <p class="nota">Son hipótesis de trabajo, no mediciones. El piloto sirve para reemplazarlas por datos pesados. La cifra describe una temporada completa con todos los cestos colocados; la temporada 2026-27 ya empezó.</p>
   </div>
 
   <div class="tarjeta decision">
     <h2>La decisión que se pide</h2>
-    <p>Autorizar un <strong>piloto de 500 a 1.000 cestos</strong> antes de escalar, y enviar al Concejo Deliberante la ordenanza que lo respalda. El piloto mide costo real, adhesión, cobranza y residuos retenidos.</p>
+    <p>Enviar al Concejo Deliberante la ordenanza que respalda el programa y autorizar, antes de escalar, un <strong>piloto de 500 a 1.000 cestos</strong>. El piloto mide costo real y residuos retenidos; la adhesión y la cobranza solo pueden medirse con la ordenanza vigente.</p>
     <ul>
-      <li>Sin contrataciones: limpian las cuadrillas actuales y fiscalizan los inspectores en sus recorridos de siempre.</li>
-      <li>Equipar el frente es obligatorio: el frentista instala un cesto propio homologado o, si no lo hace, el municipio lo coloca y se reintegra en cuotas largas.</li>
+      <li>Sin personal nuevo: limpian las cuadrillas actuales y fiscalizan los inspectores en sus recorridos de siempre. La provisión e instalación de cestos sí se contrata, con pliego homologado.</li>
+      <li>Equipar el frente es obligatorio: en 30 días el frentista instala un cesto propio homologado o pide el municipal en cuotas; si no, el municipio lo coloca y el costo se reintegra en cuotas.</li>
       <li>Lo que se cobra vuelve al Fondo Rotatorio (FRIS), que repone cestos.</li>
       <li>Los cestos ayudan a que los desagües funcionen; no reemplazan las obras.</li>
     </ul>
+    <p class="nota">Antes de presentar la ordenanza faltan definiciones jurídicas: <a href="#tecnica">ver la vista técnica y su lista de pendientes</a>.</p>
   </div>
 </section>
 
@@ -124,9 +125,9 @@
       <label>Tipo de cambio (ARS por USD)<input type="number" id="tc" min="1" step="10" inputmode="numeric"></label>
       <label>% que instala cesto privado<input type="number" id="privado" min="0" max="100" step="5" inputmode="numeric"></label>
       <label>% de morosidad<input type="number" id="mora" min="0" max="100" step="5" inputmode="numeric"></label>
-      <label>% de recupero por mora sobre partida inmobiliaria<input type="number" id="recmora" min="0" max="100" step="5" inputmode="numeric"></label>
+      <label>% del saldo moroso recuperado por apremio sobre el inmueble<input type="number" id="recmora" min="0" max="100" step="5" inputmode="numeric"></label>
     </div>
-    <p class="nota">UT dic-2026: ARS 856,61 (se ajusta cada tres meses por IPC-NOA, el índice de precios del noroeste; Ord. Tributaria 16.500). Proyección ene-2027: ≈ ARS 890. No es la UT provincial de la Dirección General de Rentas (DGR).</p>
+    <p class="nota">UT dic-2026: ARS 856,61 (se ajusta cada tres meses por IPC-NOA, el índice de precios del noroeste; Ord. Tributaria 16.500). Proyección ene-2027: ≈ ARS 890. No es la UT provincial de la Dirección General de Rentas (DGR). Un campo vacío usa el valor inicial.</p>
   </details>
 
   <details class="tarjeta" open>
@@ -139,28 +140,29 @@
     <summary>Encuadre jurídico</summary>
     <p><strong>Eje principal:</strong> obligación de equipamiento sanitario-pluvial en vía pública con reintegro en cuotas por ejecución subsidiaria, fundada en el poder de policía edilicio y sanitario.</p>
     <p class="nota">Referencia doctrinaria secundaria: la contribución de mejoras. No se la usa como base del cargo, porque suele aplicarse a obra pública que valoriza el inmueble.</p>
+    <p class="pendiente">Pendiente de dictamen: la naturaleza del cargo. Si no es impuesto, tasa ni contribución, hay que definir cómo se cobra por apremio, si sigue al inmueble y si alcanza a una vivienda afectada (arts. 249, 1937 y 2574 del Código Civil y Comercial).</p>
   </details>
 
   <details class="tarjeta" open>
     <summary>Vías de cobro: matriz comparativa</summary>
     <div class="scroll">
       <table>
-        <thead><tr><th>Criterio</th><th class="rec">A · Liquidación municipal junto a la TGI (recomendado)</th><th>B · Factura de EDESA (distribuidora eléctrica)</th></tr></thead>
+        <thead><tr><th>Criterio</th><th class="rec">A · Liquidación municipal junto a la TGI (recomendado)</th><th>B · Cargo dentro de la factura de EDESA (distribuidora eléctrica)</th></tr></thead>
         <tbody>
-          <tr><th>Dónde se ancla la deuda</th><td class="rec">En el inmueble (Unidad Urbana)</td><td>En el número de suministro eléctrico (NIS)</td></tr>
-          <tr><th>Título ejecutivo</th><td class="rec">Boleta de deuda municipal (a confirmar por Procuración)</td><td>No debe presumirse</td></tr>
-          <tr><th>Marco a observar</th><td class="rec">Ordenanza del cargo y Ordenanza Tributaria</td><td>Resoluciones 1602/26 y 1685/26 del ENRESP (Ente Regulador de los Servicios Públicos); Ley 8457; Res. Nac. 267/24</td></tr>
+          <tr><th>Dónde se ancla la deuda</th><td class="rec">En el inmueble (Unidad Urbana), sujeto a dictamen</td><td>En el número de suministro eléctrico (NIS)</td></tr>
+          <tr><th>Título ejecutivo</th><td class="rec">Boleta de deuda municipal (a confirmar por la Procuración General de la Municipalidad de Salta)</td><td>No debe presumirse</td></tr>
+          <tr><th>Marco a observar</th><td class="rec">Ordenanza del cargo y Ordenanza Tributaria</td><td>Resoluciones 1602/26 y 1685/26 del ENRESP (Ente Regulador de los Servicios Públicos); Ley 8457; Res. Nac. 267/24 (alcance pendiente de análisis)</td></tr>
           <tr><th>¿Puede incluir hoy el cesto?</th><td class="rec">Sí, una vez aprobada la ordenanza</td><td>No: requeriría autorización expresa del ENRESP</td></tr>
           <tr><th>Riesgo de freno judicial</th><td class="rec">Bajo a medio</td><td>Alto</td></tr>
-          <tr><th>Eficacia de cobro esperada</th><td class="rec">Media (depende de la morosidad)</td><td>Mayor, pero el usuario puede pedir pago separado y no hay corte</td></tr>
+          <tr><th>Eficacia de cobro esperada</th><td class="rec">Media (depende de la morosidad)</td><td>Sin estimar (no hay datos); el usuario puede pedir pago separado y no hay corte</td></tr>
           <tr><th>Dependencia de terceros</th><td class="rec">No</td><td>Sí (EDESA y ENRESP)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota">Riesgos y eficacia son una valoración cualitativa, pendiente de dictamen.</p>
+    <p class="nota">Riesgos y eficacia son una valoración cualitativa, pendiente de dictamen. La opción B suma el cargo a la factura. Usar a EDESA solo como boca de pago de una boleta municipal es distinto y queda condicionado a lo que permita la regulación.</p>
 
     <h3>Por qué la cuota no se esconde en la TGI general</h3>
-    <p>Se propone liquidarla como <strong>renglón individualizado por Unidad Urbana</strong>, junto a la TGI y fuera de su alícuota:</p>
+    <p>Se propone liquidarla como <strong>renglón individualizado por Unidad Urbana</strong>, junto a la TGI y fuera de su alícuota. Mientras no exista autorización regulatoria para cobrar el cesto dentro de la factura de EDESA, ese renglón se emite en una liquidación municipal separada, aun para los inmuebles cuya TGI llega incluida en EDESA.</p>
     <ul>
       <li>Es un reintegro o convenio por un bien concreto, no una tasa general.</li>
       <li>Termina cuando se paga (36 a 60 cuotas); una alícuota no tiene ese final.</li>
@@ -171,7 +173,7 @@
 
     <h3>Qué dicen las normas revisadas (diciembre 2026)</h3>
     <ul>
-      <li><b>Res. General 26/2025 (Municipalidad):</b> según la página oficial del trámite, permite al titular pedir que la TGI y el Impuesto Inmobiliario Urbano salgan de la factura de EDESA y se paguen aparte, sin costo. No se pudo consultar el texto de la resolución.</li>
+      <li><b>Res. General 26/2025 (Municipalidad):</b> según la página oficial del trámite, permite al titular pedir que la TGI y el Impuesto Inmobiliario Urbano salgan de la factura de EDESA y se paguen aparte, sin costo. No se pudo consultar el texto de la resolución: pendiente de verificación.</li>
       <li><b>Res. ENRESP 1602/26, rectificada por la 1685/26:</b> autoriza incluir en la factura de EDESA tres conceptos municipales (Tasa Municipal, Tasa de Protección de Bienes y Personas e Impuesto Inmobiliario). La rectificación quitó la exigencia de un acuerdo previo. El cargo por cestos no está entre ellos.</li>
       <li><b>Ley Provincial 8457:</b> el tope del IPC (art. 1) rige para las tarifas de agua y energía, <strong>no es un tope para las tasas municipales</strong>. El ENRESP lo usa como referencia para revisar la autorización si los aumentos tributarios son desproporcionados. El art. 4 permite pedir el cobro separado e impide cortar el servicio por falta de pago de estos conceptos.</li>
     </ul>
@@ -185,53 +187,66 @@
         <tbody id="sanciones"></tbody>
       </table>
     </div>
-    <p class="nota">Los tramos domiciliarios (10 a 200 UT) son una <strong>propuesta</strong> a validar. El rango 500–3.000 UT se reserva para arrojo intencional en el sistema pluvial.</p>
+    <p class="nota">Los tramos domiciliarios (10 a 200 UT) son una <strong>propuesta</strong> a validar. El rango de 500 a 3.000 UT se reserva para el arrojo intencional de residuos voluminosos o escombros en canales y bocas de tormenta.</p>
+    <p class="pendiente">Pendiente: definir si un comercio sin antecedentes parte del tramo de 80 a 200 UT y qué cuenta como reincidencia una vez que el cesto ya está colocado.</p>
   </details>
 
   <details class="tarjeta" open>
-    <summary>Checklist de cumplimiento legal</summary>
+    <summary>Checklist legal: lo previsto y lo pendiente</summary>
+    <p class="nota">✓ previsto en el diseño de la propuesta (no implica validación jurídica). ! pendiente de resolver.</p>
     <ul class="checklist">
       <li class="ok"><b>Costo salarial cero.</b> Sin patrullas, sin Responsables de Grupo, sin nuevos inspectores ni ampliación del Centro de Construcción Municipal (CCM).</li>
-      <li class="ok"><b>Intimación previa de 30 días</b> antes de toda multa o ejecución.</li>
+      <li class="ok"><b>Intimación previa de 30 días</b> antes de la multa por no equipar el frente y de la ejecución subsidiaria. El arrojo intencional de residuos voluminosos o escombros en canales y bocas de tormenta no lleva ese plazo previo, pero sí acta de constatación, notificación y derecho de descargo ante el Tribunal Administrativo de Faltas de la Municipalidad de Salta.</li>
       <li class="ok"><b>Derecho de opción:</b> cesto privado homologado o cesto municipal en 36 a 60 cuotas.</li>
       <li class="ok"><b>Ejecución subsidiaria</b> ante incumplimiento, con cargo a la partida.</li>
       <li class="ok"><b>Exigencia en finales de obra y habilitaciones comerciales.</b></li>
-      <li class="ok"><b>No confiscatoriedad:</b> escala gradual y proporcional.</li>
       <li class="ok"><b>Provisión por pliego homologado</b> (licitación mayorista o proveedor certificado).</li>
       <li class="pend"><b>Pendiente · Ordenanza del Concejo.</b> El cargo y las multas requieren norma del Concejo, no un decreto.</li>
-      <li class="pend"><b>Pendiente · Dictamen de Procuración</b> sobre el encuadre, incluido el caso del frentista que pide el cesto municipal antes de vencer el plazo (no hay incumplimiento que subsidiar: requeriría adhesión con convenio de pago).</li>
-      <li class="pend"><b>Pendiente · Audiencia y descargo</b> ante el Tribunal de Faltas en el procedimiento.</li>
-      <li class="pend"><b>Pendiente · Eximiciones o quitas</b> para hogares vulnerables.</li>
+      <li class="pend"><b>Pendiente · Dictamen de la Procuración General de la Municipalidad de Salta</b> sobre la naturaleza del cargo, el título ejecutivo y el apremio, incluido el caso del frentista que pide el cesto municipal dentro del plazo (no hay incumplimiento que subsidiar: requiere adhesión con convenio de pago).</li>
+      <li class="pend"><b>Pendiente · Sujetos obligados:</b> titular registral, inquilino, poseedor, condominio, sucesión indivisa, ocupación sin título y venta del inmueble.</li>
+      <li class="pend"><b>Pendiente · Propiedad horizontal y consorcios:</b> quién responde, notificación al administrador, prorrateo y capacidad por edificio.</li>
+      <li class="pend"><b>Pendiente · Casos especiales:</b> baldíos, esquinas, frentes múltiples, barrios cerrados e inmuebles provinciales o nacionales.</li>
+      <li class="pend"><b>Pendiente · Barrios sin catastro formal:</b> solución comunitaria sin cargo individual ni estructuras nuevas.</li>
+      <li class="pend"><b>Pendiente · Exención social o quitas</b> para hogares vulnerables: criterio y trámite.</li>
+      <li class="pend"><b>Pendiente · Debido proceso</b> ante el Tribunal Administrativo de Faltas de la Municipalidad de Salta: acta, notificación, cómputo del plazo (días hábiles o corridos), descargo, prueba, resolución y recursos.</li>
+      <li class="pend"><b>Pendiente · Instrumento del convenio:</b> firma ológrafa o digital, legitimación del firmante, elección del plazo y plazo en la ejecución subsidiaria, interés por mora, caducidad, cancelación anticipada y certificado de deuda.</li>
+      <li class="pend"><b>Pendiente · Actualización en UT:</b> fecha de conversión y compatibilidad con la Ley 23.928.</li>
+      <li class="pend"><b>Pendiente · Vereda:</b> accesibilidad peatonal (Leyes 24.314 y 26.378), interferencias subterráneas, permisos, arbolado y patrimonio; propiedad, mantenimiento, reposición y responsabilidad por daños.</li>
+      <li class="pend"><b>Pendiente · Proporcionalidad y no confiscatoriedad:</b> la escala gradual es una propuesta sin control jurídico.</li>
+      <li class="pend"><b>Pendiente · Cestos existentes</b> que no cumplan la especificación: plazo de adecuación.</li>
+      <li class="pend"><b>Pendiente · Ejecutividad:</b> autoridad de aplicación, vigencia, reglamentación, derogaciones, anexo cartográfico y partida para el adelanto inicial.</li>
       <li class="pend"><b>Pendiente · Verificar vigencia</b> de las normas citadas al momento de presentar.</li>
     </ul>
   </details>
 
   <details class="tarjeta">
     <summary>Articulado base sugerido para la ordenanza</summary>
+    <p class="nota">Borrador. Las marcas «Pendiente» señalan lo que falta resolver antes de presentarlo.</p>
     <ol class="articulos">
       <li><b>Objeto.</b> Programa de cestos anti-arrastre como medida de higiene urbana y prevención hídrica, integrado al Plan Hídrico 2040.</li>
-      <li><b>Ámbito y gradualidad.</b> Aplicación por polígono hidráulico, comenzando por las cuencas de peligrosidad muy alta y el entorno de las 10 obras prioritarias.</li>
-      <li><b>Obligación de equipamiento sanitario-pluvial en vía pública.</b> A cargo del frentista, fundada en el poder de policía edilicio y sanitario.</li>
-      <li><b>Especificación técnica.</b> La del pliego homologado (ver abajo), con colores según Res. Provincial 126/21.</li>
-      <li><b>Opción y plazo.</b> 30 días desde la intimación para instalar un cesto propio; vencidos, se provee el municipal. Quien ya tenga un cesto en altura que cumpla la especificación queda cumplido.</li>
-      <li><b>Cargo en cuotas.</b> En ambos supuestos, 36 a 60 cuotas expresadas en UT, ancladas a la partida (TGI o TSG, Tasa por Servicios Generales), liquidadas como renglón individualizado por Unidad Urbana, con título ejecutivo.
+      <li><b>Ámbito y gradualidad.</b> Aplicación por polígono hidráulico, según anexo cartográfico, comenzando por las cuencas de peligrosidad muy alta y el entorno de las 10 obras prioritarias. <em class="pendiente">Pendiente: anexo cartográfico.</em></li>
+      <li><b>Obligación de equipamiento sanitario-pluvial en vía pública.</b> A cargo del frentista, fundada en el poder de policía edilicio y sanitario. <em class="pendiente">Pendiente: definir sujetos obligados, propiedad horizontal, baldíos y barrios sin catastro.</em></li>
+      <li><b>Especificación técnica.</b> La del Anexo técnico (especificación anti-arrastre), incorporada al pliego homologado, con colores según Res. Provincial 126/21. <em class="pendiente">Pendiente: accesibilidad e interferencias en vereda.</em></li>
+      <li><b>Opción y plazo.</b> Dentro de los 30 días desde la intimación, el frentista puede instalar un cesto propio o solicitar el municipal mediante convenio de adhesión. Si vence el plazo sin una cosa ni la otra, el municipio lo coloca. Quien ya tenga un cesto en altura que cumpla la especificación queda cumplido. <em class="pendiente">Pendiente: forma de notificación y cómputo del plazo.</em></li>
+      <li><b>Cargo en cuotas.</b> Cuando el municipio provee el cesto, se paga en 36 a 60 cuotas expresadas en UT, ancladas a la partida (TGI o TSG, Tasa por Servicios Generales), liquidadas como renglón individualizado por Unidad Urbana, con título ejecutivo. Se aplica en dos supuestos:
         <ul>
           <li><b>Convenio de adhesión en cuotas:</b> cuando el frentista solicita el cesto municipal dentro de los 30 días.</li>
           <li><b>Reintegro por ejecución subsidiaria:</b> cuando vence el plazo sin instalación.</li>
         </ul>
+        <em class="pendiente">Pendiente: instrumento del convenio, validez del título ejecutivo y cuándo corresponde TGI o TSG.</em>
       </li>
-      <li><b>Fondo Rotatorio (FRIS).</b> Cuenta de afectación específica, con informe trimestral público. La capacidad anual de reposición se presupuesta solo con la cobranza en término, sin comprometer recuperos judiciales pendientes.</li>
+      <li><b>Fondo Rotatorio (FRIS).</b> Cuenta de afectación específica, con informe trimestral público. La capacidad anual de reposición se presupuesta solo con la cobranza en término, sin comprometer recuperos judiciales pendientes. <em class="pendiente">Pendiente: partida para el adelanto inicial.</em></li>
       <li><b>Obras nuevas y habilitaciones.</b> El cesto es requisito para el final de obra y la habilitación comercial.</li>
-      <li><b>Ejecución subsidiaria y mora.</b> El municipio instala a costa del obligado; el saldo impago genera interés resarcitorio y se cobra por apremio sobre la partida.</li>
-      <li><b>Sanciones.</b> Escala progresiva en UT; agravante por arrojo en canales y bocas de tormenta.</li>
-      <li><b>Recaudación complementaria.</b> Cualquier cobro a través de terceros requiere la autorización regulatoria que corresponda; su falta o suspensión no afecta la obligación.</li>
-      <li><b>Sin mayor planta.</b> La ejecución se realiza con personal y estructuras existentes.</li>
+      <li><b>Ejecución subsidiaria y mora.</b> El municipio instala a costa del obligado; el saldo impago genera interés resarcitorio y se cobra por apremio sobre la partida. <em class="pendiente">Pendiente: tasa de interés y procedencia del apremio.</em></li>
+      <li><b>Sanciones.</b> Escala progresiva en UT según el anexo de sanciones, con un tramo separado y más severo (500 a 3.000 UT) para el arrojo intencional de residuos voluminosos o escombros en canales y bocas de tormenta. Esta conducta no lleva emplazamiento previo de 30 días, pero sí acta de constatación, notificación y derecho de descargo ante el Tribunal Administrativo de Faltas de la Municipalidad de Salta. <em class="pendiente">Pendiente: plazos, prueba y recursos del procedimiento.</em></li>
+      <li><b>Recaudación complementaria.</b> Cualquier cobro a través de terceros requiere la autorización regulatoria que corresponda; su falta o suspensión no afecta la obligación. Mientras no exista autorización regulatoria para cobrar el cesto dentro de la factura de EDESA, su renglón se emite en una liquidación municipal separada, aun para los inmuebles cuya TGI llega incluida en EDESA.</li>
+      <li><b>Sin mayor planta.</b> La ejecución se realiza con personal y estructuras existentes; la provisión e instalación de cestos puede contratarse.</li>
       <li><b>Educación y evaluación.</b> Material escolar digital e informe anual hasta 2040.</li>
     </ol>
   </details>
 
   <details class="tarjeta">
-    <summary>Especificación anti-arrastre</summary>
+    <summary>Anexo técnico (borrador): especificación anti-arrastre</summary>
     <ul>
       <li>Capacidad mínima de 50 litros.</li>
       <li>Acero galvanizado o metal antivandálico, con tapa anti-pluvial.</li>
@@ -240,6 +255,7 @@
       <li>Código Armonizado de Colores (Res. Provincial 126/21).</li>
     </ul>
     <p class="nota">Falta fijar en el pliego la altura mínima según la escorrentía de cada cuenca, el drenaje del cesto y la garantía.</p>
+    <p class="pendiente">Pendiente: franja peatonal libre, distancia a rampas y ochavas, interferencias subterráneas, color del cesto único y capacidad para edificios.</p>
   </details>
 
   <details class="tarjeta">
@@ -255,6 +271,7 @@
         </tbody>
       </table>
     </div>
+    <p class="nota">Los USD 216 M del primer período son USD 168 M de cuencas muy altas más USD 48 M de obras complementarias. Las zonas de peligrosidad alta y muy alta suman USD 706 M (168 + 538).</p>
     <p class="nota">Reparto territorial: la proporción según inversión en obras es preliminar; el despliegue real debe ponderar densidad de frentes y puntos históricos de obstrucción de rejas e imbornales.</p>
     <h3>10 obras prioritarias: zonas de despliegue de los cestos</h3>
     <div class="scroll">
@@ -269,7 +286,7 @@
 <!-- ===================== EDUCACIÓN ===================== -->
 <section class="tarjeta">
   <h2>Escuelas: el hábito que sostiene el 2040</h2>
-  <p>Material digital para las escuelas de las cuencas piloto. Lo usan los docentes dentro de sus clases habituales, sin cargos ni sueldos nuevos.</p>
+  <p>Material digital para las escuelas de las cuencas piloto. Lo usan los docentes dentro de sus clases habituales, sin cargos ni sueldos nuevos. Su uso en el aula requiere coordinarlo con la autoridad educativa provincial.</p>
   <p><a class="boton" href="material-escolar.html">Ver e imprimir la ficha escolar</a></p>
 </section>
 </main>

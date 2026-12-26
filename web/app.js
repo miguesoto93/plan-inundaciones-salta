@@ -18,11 +18,12 @@
     privado: SUPUESTOS.pctPrivado, mora: SUPUESTOS.pctMorosidad,
     recmora: SUPUESTOS.pctRecuperoMora,
   };
-  Object.entries(iniciales).forEach(([id, v]) => { $(id).value = v; });
+  Object.entries(iniciales).forEach(([id, v]) => { $(id).value = v; $(id).placeholder = v; });
 
+  /* Vacío (o UT / tipo de cambio menor que 1): se usa el valor inicial */
   function leer(id, min, max) {
     const v = parseFloat($(id).value);
-    if (!Number.isFinite(v)) return min;
+    if (!Number.isFinite(v) || (min > 0 && v < min)) return iniciales[id] ?? min;
     return Math.min(max === undefined ? Infinity : max, Math.max(min, v));
   }
 
@@ -38,7 +39,7 @@
     if (e.id === "piloto") {
       texto = "Validación de 500 a 1.000 cestos en cuencas de peligrosidad muy alta.";
     } else if (e.id === "inicial") {
-      texto = "5.000 a 7.000 cestos (2,7 % a 3,8 %) en las 11 cuencas de peligrosidad muy alta y las zonas de las 10 obras prioritarias.";
+      texto = "5.000 a 7.000 cestos (2,7 a 3,8 cada 100 viviendas) en las 11 cuencas de peligrosidad muy alta y las zonas de las 10 obras prioritarias.";
     } else {
       const obras = OBRAS.filter(o => o[2] === e.id).map(o => o[1]);
       texto = (obras.length ? `Obras prioritarias de la zona: ${obras.join(", ")}. ` : "La zona no tiene obras entre las 10 prioritarias. ") +
@@ -99,8 +100,8 @@
       : `Simulación de cestos: ${enCestos}.`;
     $("vivo").textContent = `Cuota por frentista ${ars(r.cuotaARS)}/mes · Adelanto del municipio ${millones(r.inversionMuniARS, "ARS")}`;
     $("k-cuota").textContent = ars(r.cuotaARS) + "/mes";
-    $("k-cuota-ut").textContent = `por mes y por cesto municipal, ${plazo} meses (${num(r.cuotaUT, 2)} UT, Unidades Tributarias)`;
-    $("k-cobertura").textContent = num(r.cobertura, 2) + " %";
+    $("k-cuota-ut").textContent = `por mes y por cesto municipal, ${plazo} meses, a la UT de hoy (${num(r.cuotaUT, 2)} UT, Unidades Tributarias)`;
+    $("k-cobertura").textContent = num(r.cobertura, 2);
     $("k-inversion").textContent = millones(r.inversionMuniARS, "ARS");
     $("k-inversion-usd").textContent = `≈ ${millones(r.inversionMuniUSD, "USD")} por ${num(r.financiados)} cestos municipales; se recupera ${num(r.pctSostenido)} % según los supuestos`;
     $("k-toneladas").textContent = num(r.toneladas, r.toneladas < 100 ? 1 : 0) + " t";
@@ -117,13 +118,13 @@
     $("frase-mant").textContent = `Equivale al ${num(r.pctMantenimiento, 1)} % de un año de mantenimiento.`;
 
     const formulas = [
-      ["Cobertura (total ciudad)", "cestos ÷ 182.329 × 100", `${num(r.cestos)} ÷ 182.329 = ${num(r.cobertura, 2)} %`],
+      ["Cestos por cada 100 viviendas (total ciudad)", "cestos ÷ 182.329 × 100", `${num(r.cestos)} ÷ 182.329 × 100 = ${num(r.cobertura, 2)}`],
       ["Cestos que coloca el municipio", "cestos × (1 − % privado)", `${num(r.cestos)} × (1 − ${num(p.pctPrivado)} %) = ${num(r.financiados)}`],
-      ["Cuota por frentista en ARS (sin interés financiero adicional, 0 %; actualización trimestral según la UT municipal vigente)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
+      ["Cuota por frentista en ARS a la UT de hoy (sin interés financiero; la deuda se expresa en UT, así que el monto en pesos se actualiza con la UT municipal)", "costo unitario ÷ meses", `${ars(p.costoUnitario)} ÷ ${plazo} = ${ars(r.cuotaARS)}`],
       ["Cuota por frentista en Unidades Tributarias (UT)", "cuota ARS ÷ UT", `${ars(r.cuotaARS)} ÷ ${num(p.ut, 2)} = ${num(r.cuotaUT, 3)} UT`],
       ["Adelanto del municipio", "financiados × costo unitario", `${num(r.financiados)} × ${ars(p.costoUnitario)} = ${ars(r.inversionMuniARS)}`],
-      ["Peso sobre el mantenimiento", "inversión ÷ tipo de cambio ÷ USD 12 M", `${millones(r.inversionMuniUSD, "USD")} ÷ USD 12 M = ${num(r.pctMantenimiento, 2)} %`],
-      ["Recupero mensual en término", "financiados × cuota × (1 − morosidad)", `${ars(r.recuperoMensualARS)} por mes; ${ars(r.recuperoEnTerminoARS)} en ${plazo} meses (valores de hoy)`],
+      ["Peso sobre el mantenimiento", "inversión ÷ tipo de cambio ÷ USD 12 M × 100",`${millones(r.inversionMuniUSD, "USD")} ÷ USD 12 M = ${num(r.pctMantenimiento, 2)} %`],
+      ["Recupero mensual en término", "financiados × cuota × (1 − morosidad)", `${ars(r.recuperoMensualARS)} por mes; ${ars(r.recuperoEnTerminoARS)} en ${plazo} meses (a la UT de hoy)`],
       ["Recupero por mora sobre el inmueble", "(capital − recupero en término) × % recupero por mora", `${ars(r.recuperoApremioARS)}`],
       ["Recuperado por el Fondo Rotatorio (FRIS)", "en término + apremio", `${ars(r.recuperoTotalARS)} = ${num(r.pctSostenido, 1)} % del capital; no vuelve ${ars(r.noRecuperadoARS)}`],
       ["Capacidad de reposición (sin apremio)", "recupero anual ÷ costo unitario", `${num(r.reposicionAnual)} cestos por año`],
