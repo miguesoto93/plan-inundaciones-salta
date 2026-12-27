@@ -1,13 +1,13 @@
 :root {
   --fondo: #f3f5f6; --tarjeta: #ffffff; --texto: #14232b; --suave: #4f626c;
   --linea: #d8e0e4; --acento: #0b4f6c; --sobre-acento: #ffffff; --realce: #e6f1f6;
-  --ok: #1d6b35; --pend: #8a5200; --grave: #fdeceb;
+  --ok: #1d6b35; --pend: #8a5200;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --fondo: #0f171b; --tarjeta: #182329; --texto: #e8eef1; --suave: #a3b4bd;
     --linea: #2d3d45; --acento: #6cc3e6; --sobre-acento: #06222e; --realce: #17323f;
-    --ok: #7ad394; --pend: #f0b45a; --grave: #3a2120;
+    --ok: #7ad394; --pend: #f0b45a;
   }
 }
 * { box-sizing: border-box; }
@@ -57,9 +57,8 @@ summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; min-height: 32p
 table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 th, td { border-bottom: 1px solid var(--linea); padding: 8px; text-align: left; vertical-align: top; }
 thead th { color: var(--suave); }
-.scroll table:has(th.rec), .scroll table:has(#sanciones) { min-width: 620px; }
+.scroll table:has(th.rec) { min-width: 620px; }
 .rec { background: var(--realce); }
-tr.grave { background: var(--grave); }
 .formulas div { border-bottom: 1px solid var(--linea); padding: 8px 0; }
 .formulas dt { font-weight: 600; }
 .formulas dd { margin: 0; overflow-wrap: anywhere; }

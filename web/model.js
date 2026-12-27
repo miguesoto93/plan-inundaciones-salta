@@ -1,5 +1,5 @@
-/* Encuadre: obligación de equipamiento sanitario-pluvial en vía pública con reintegro
-   en cuotas por ejecución subsidiaria (contribución de mejoras: referencia secundaria).
+/* Encuadre: reglamentación de la obligación ya vigente (art. 100 del Código de Edificación,
+   Ord. 16.487; Ord. 15.415), con reintegro en cuotas por ejecución subsidiaria.
    Datos base y fórmulas. Sin dependencias; también se puede cargar en Node para probar. */
 (function (root) {
   "use strict";
@@ -61,14 +61,6 @@
   ];
   ETAPAS.forEach(e => { if (e.usd) { e.min = 50; e.max = Math.max(500, e.def * 3); } });
 
-  const SANCIONES = [
-    { nivel: "Emplazamiento previo (30 días)", min: 0,   max: 0,    nota: "Intimación sin multa. El frentista elige: cesto privado homologado o cesto municipal en cuotas." },
-    { nivel: "Incumplimiento domiciliario",     min: 10,  max: 30,   nota: "Vencido el plazo. Se suma la ejecución subsidiaria." },
-    { nivel: "Primera reincidencia",            min: 30,  max: 80,   nota: "Dentro de los 12 meses." },
-    { nivel: "Reincidencia reiterada / comercios", min: 80, max: 200, nota: "Graduable por capacidad contributiva y daño." },
-    { nivel: "Arrojo intencional de voluminosos o escombros en canales y bocas de tormenta", min: 500, max: 3000, nota: "Rango severo, exclusivo para esta conducta. Sin emplazamiento previo; con acta de constatación, notificación y descargo.", grave: true },
-  ];
-
   /* Cálculo principal. Todos los porcentajes entran como 0–100. */
   function calcular(p) {
     const cestos = Math.max(0, p.cestos);
@@ -99,7 +91,7 @@
     };
   }
 
-  const api = { DATOS, SUPUESTOS, ESCENARIOS, OBRAS, ETAPAS, SANCIONES, calcular };
+  const api = { DATOS, SUPUESTOS, ESCENARIOS, OBRAS, ETAPAS, calcular };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PIHGU = api;
 })(this);

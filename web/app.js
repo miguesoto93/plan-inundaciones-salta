@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const { SUPUESTOS, ESCENARIOS, OBRAS, ETAPAS, SANCIONES, DATOS, calcular } = window.PIHGU;
+  const { SUPUESTOS, ESCENARIOS, OBRAS, ETAPAS, DATOS, calcular } = window.PIHGU;
   const $ = id => document.getElementById(id);
 
   const num = (v, d = 0) => v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -55,7 +55,7 @@
     $("cestos-num").value = cestos;
     let texto;
     if (e.id === "piloto") {
-      texto = "Validación de 500 a 1.000 cestos en cuencas de peligrosidad muy alta.";
+      texto = "Validación de 500 a 1.000 cestos en cuencas de peligrosidad muy alta. Excluye veredas sin 1,50 m libres, tramos con obra activa y márgenes de canales sin vereda consolidada.";
     } else if (e.id === "inicial") {
       texto = "5.000 a 7.000 cestos (2,7 a 3,8 cada 100 viviendas) en las 11 cuencas de peligrosidad muy alta y las zonas de las 10 obras prioritarias.";
     } else {
@@ -166,12 +166,6 @@
     ];
     $("formulas").innerHTML = formulas
       .map(([t, f, v]) => `<div><dt>${t}</dt><dd><code>${f}</code><br>${v}</dd></div>`).join("");
-
-    $("sanciones").innerHTML = SANCIONES.map(s => {
-      const ut = s.max ? `${num(s.min)} – ${num(s.max)}` : "0";
-      const pesos = s.max ? `${num(Math.round(s.min * p.ut))} – ${num(Math.round(s.max * p.ut))}` : "0";
-      return `<tr${s.grave ? ' class="grave"' : ""}><th>${s.nivel}</th><td>${ut}</td><td>${pesos}</td><td>${s.nota}</td></tr>`;
-    }).join("");
   }
 
   const zonas = { centro: "Centro", sudeste: "Sudeste", norte: "Norte", este: "Este" };
